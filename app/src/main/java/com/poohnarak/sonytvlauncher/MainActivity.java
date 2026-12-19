@@ -280,6 +280,7 @@ public class MainActivity extends Activity {
         LinearLayout wrapper = new LinearLayout(this);
         wrapper.setGravity(Gravity.CENTER);
         wrapper.addView(view, params);
+        wrapper.setLayoutParams(new LinearLayout.LayoutParams(-2, -1));
         return wrapper;
     }
 
