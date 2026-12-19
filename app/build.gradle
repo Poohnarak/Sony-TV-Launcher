@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.poohnarak.son tvlauncher'.replace(' ', '')
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.poohnarak.sonytvlauncher'
+        minSdk 26
+        targetSdk 29
+        versionCode 1
+        versionName '0.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
