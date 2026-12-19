@@ -1,7 +1,7 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'com.poohnarak.son tvlauncher'.replace(' ', '')
+    namespace 'com.poohnarak.sonytvlauncher'
     compileSdk 35
     defaultConfig {
         applicationId 'com.poohnarak.sonytvlauncher'
