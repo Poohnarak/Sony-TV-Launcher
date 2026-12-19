@@ -80,6 +80,10 @@ public class MainActivity extends Activity {
         clockTick.run();
     }
 
+    @Override public void onBackPressed() {
+        // Keep the home screen available as the TV's launcher surface.
+    }
+
     @Override protected void onPause() {
         clockHandler.removeCallbacks(clockTick);
         super.onPause();
