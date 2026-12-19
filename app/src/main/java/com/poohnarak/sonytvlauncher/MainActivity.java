@@ -63,6 +63,11 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(8, 9, 12));
         getWindow().setNavigationBarColor(Color.rgb(8, 9, 12));
+        applyImmersiveMode();
+        buildHome();
+    }
+
+    private void applyImmersiveMode() {
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -71,7 +76,11 @@ public class MainActivity extends Activity {
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
         );
-        buildHome();
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) applyImmersiveMode();
     }
 
     @Override protected void onResume() {
@@ -162,6 +171,11 @@ public class MainActivity extends Activity {
 
         root.addView(footer, new LinearLayout.LayoutParams(-1, dp(58)));
         setContentView(root);
+        root.post(() -> {
+            if (grid.getChildCount() > 0) {
+                grid.getChildAt(0).requestFocus();
+            }
+        });
     }
 
     private void addAppTile(GridLayout grid, String packageName, String title, int index) {
